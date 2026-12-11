@@ -1,0 +1,51 @@
+﻿mapping_id,condition_id,medicine_class_id,clinical_context_note,recommendation_status,source_review_required
+CM0001,C001,MC001,"Selected patients; choice depends on comorbidities, pregnancy status, kidney function and guidelines.",educational_association_not_patient_specific,yes
+CM0002,C001,MC002,Selected patients; not used together routinely with ACE inhibitors.,educational_association_not_patient_specific,yes
+CM0003,C001,MC003,Selected patients; agent choice depends on clinical context.,educational_association_not_patient_specific,yes
+CM0004,C001,MC004,Selected patients; monitor electrolytes and kidney function.,educational_association_not_patient_specific,yes
+CM0005,C002,MC006,Selected coronary disease/angina contexts; not universal for every patient.,educational_association_not_patient_specific,yes
+CM0006,C002,MC007,Lipid lowering for cardiovascular risk reduction when indicated.,educational_association_not_patient_specific,yes
+CM0007,C002,MC021,Antiplatelet use depends on established indication and bleeding risk.,educational_association_not_patient_specific,yes
+CM0008,C003,MC001,Some heart-failure phenotypes; evidence-based regimen and patient factors determine use.,educational_association_not_patient_specific,yes
+CM0009,C003,MC002,Selected patients when clinically appropriate; not combined routinely with ACE inhibitors.,educational_association_not_patient_specific,yes
+CM0010,C003,MC005,For congestion/fluid overload; requires monitoring.,educational_association_not_patient_specific,yes
+CM0011,C003,MC006,Only selected evidence-based agents and patients.,educational_association_not_patient_specific,yes
+CM0012,C004,MC020,Stroke prevention for eligible patients after assessment of thromboembolic and bleeding risk.,educational_association_not_patient_specific,yes
+CM0013,C004,MC006,Selected rate-control contexts; not suitable for everyone.,educational_association_not_patient_specific,yes
+CM0014,C005,MC008,Commonly used option when appropriate; kidney function and contraindications matter.,educational_association_not_patient_specific,yes
+CM0015,C005,MC009,Selected patients; cardiorenal benefits and risks are product/patient-specific.,educational_association_not_patient_specific,yes
+CM0016,C005,MC010,Selected patients; product-specific indications and contraindications.,educational_association_not_patient_specific,yes
+CM0017,C005,MC011,Required in some patients; individual treatment plan essential.,educational_association_not_patient_specific,yes
+CM0018,C005,MC012,Selected patients; hypoglycemia risk needs consideration.,educational_association_not_patient_specific,yes
+CM0019,C006,MC013,Controller therapy in asthma; exact regimen is guideline- and patient-dependent.,educational_association_not_patient_specific,yes
+CM0020,C006,MC014,Reliever use follows an individualized asthma action plan; overuse is a warning sign.,educational_association_not_patient_specific,yes
+CM0021,C006,MC015,"Selected add-on maintenance treatment, not a universal first-line choice.",educational_association_not_patient_specific,yes
+CM0022,C007,MC014,Selected COPD patients for symptom relief; treatment plan varies.,educational_association_not_patient_specific,yes
+CM0023,C007,MC015,Maintenance bronchodilation in selected COPD patients.,educational_association_not_patient_specific,yes
+CM0024,C007,MC013,Only selected COPD phenotypes/exacerbation-risk contexts; not universal.,educational_association_not_patient_specific,yes
+CM0025,C008,MC026,Only when bacterial infection is suspected/confirmed and antibiotics are indicated; selection depends on local guidance.,educational_association_not_patient_specific,yes
+CM0026,C009,MC016,Common acid suppression option when clinically indicated.,educational_association_not_patient_specific,yes
+CM0027,C009,MC017,Alternative/selected acid suppression option.,educational_association_not_patient_specific,yes
+CM0028,C010,MC016,Often part of ulcer management; H. pylori eradication requires appropriate combination regimen.,educational_association_not_patient_specific,yes
+CM0029,C010,MC026,Only as part of an evidence-based H. pylori regimen when infection is confirmed; antibiotic selection varies.,educational_association_not_patient_specific,yes
+CM0030,C011,MC001,Selected CKD patients; kidney function and potassium monitoring required.,educational_association_not_patient_specific,yes
+CM0031,C011,MC002,Selected CKD patients; kidney function and potassium monitoring required.,educational_association_not_patient_specific,yes
+CM0032,C011,MC009,Selected CKD patients depending on indication and eGFR/product labeling.,educational_association_not_patient_specific,yes
+CM0033,C011,MC004,Selected patients for blood pressure/volume management; monitoring required.,educational_association_not_patient_specific,yes
+CM0034,C013,MC022,Standard replacement class for many patients; monitoring and individualization required.,educational_association_not_patient_specific,yes
+CM0035,C014,MC023,Selected causes of hyperthyroidism; specialist monitoring required.,educational_association_not_patient_specific,yes
+CM0036,C015,MC018,Some acute migraine contexts; contraindications and overuse risks matter.,educational_association_not_patient_specific,yes
+CM0037,C015,MC024,Some antidepressants may be used for selected comorbidities/prevention; not a universal migraine treatment.,educational_association_not_patient_specific,yes
+CM0038,C016,MC025,"Antiseizure treatment is individualized by seizure type, age, pregnancy potential and comorbidities.",educational_association_not_patient_specific,yes
+CM0039,C018,MC018,May be used for symptom relief in selected patients; renal/GI/CV risks matter.,educational_association_not_patient_specific,yes
+CM0040,C019,MC028,Disease-modifying therapy is specialist-directed; agent selection and monitoring vary.,educational_association_not_patient_specific,yes
+CM0041,C019,MC019,Selected short-term/bridging contexts; long-term risks limit routine use.,educational_association_not_patient_specific,yes
+CM0042,C020,MC029,Selected patients after fracture-risk assessment.,educational_association_not_patient_specific,yes
+CM0043,C021,MC030,Long-term urate-lowering therapy for selected patients; not self-started for acute flare.,educational_association_not_patient_specific,yes
+CM0044,C021,MC018,Some acute flare contexts; kidney/GI/CV risks and alternatives matter.,educational_association_not_patient_specific,yes
+CM0046,C023,MC026,TB requires specific multidrug regimens under national TB programme/specialist supervision; this generic class mapping is not a regimen.,educational_association_not_patient_specific,yes
+CM0047,C024,MC027,Antiviral therapy may be indicated in selected chronic hepatitis B; specialist assessment required.,educational_association_not_patient_specific,yes
+CM0048,C025,MC027,Combination antiretroviral therapy is standard HIV treatment; regimen is specialist-directed.,educational_association_not_patient_specific,yes
+CM0050,C027,MC024,One possible medication class after clinical assessment; psychotherapy and other options may also be appropriate.,educational_association_not_patient_specific,yes
+CM0051,C028,MC019,Selected severe disease contexts; other topical/systemic options exist.,educational_association_not_patient_specific,yes
+CM0052,C029,MC019,Selected severe disease contexts; topical treatments and non-drug skin care are also important.,educational_association_not_patient_specific,yes

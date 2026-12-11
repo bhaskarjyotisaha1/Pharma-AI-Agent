@@ -1,0 +1,25 @@
+
+# Environment variables and API keys
+.env
+.env.*
+
+# Python virtual environment
+venv/
+.venv/
+AI_agent/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# SQLite generated database
+*.db
+*.sqlite
+*.sqlite3
+
+# VS Code local settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
