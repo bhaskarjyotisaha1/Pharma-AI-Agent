@@ -25,6 +25,12 @@ class PharmaAgentState(TypedDict):
     # Emergency warning information
     emergency_information: Optional[List[Dict]]
 
+    # Complete information retrieved from all relevant database tables
+    database_context: Optional[Dict[str, List[Dict]]]
+
+    # Detected question intent
+    query_intent: Optional[str]
+
     # Whether an emergency warning was identified
     emergency_detected: bool
 

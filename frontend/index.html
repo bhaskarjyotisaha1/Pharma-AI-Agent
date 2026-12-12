@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharma AI Assistant</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f8fa;
+    color: #202938;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 265px;
+    background: #102a43;
+    color: white;
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    transition: transform .25s ease;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.logo {
+    width: 42px;
+    height: 42px;
+    background: #e1f3ff;
+    color: #123c69;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+}
+
+.brand h2 { font-size: 18px; }
+.brand p { font-size: 11px; color: #b8c9d8; margin-top: 4px; }
+
+.new-chat {
+    background: #244765;
+    color: white;
+    border: 1px solid #45627b;
+    padding: 13px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 14px;
+}
+
+.new-chat:hover { background: #315779; }
+
+.section-label {
+    color: #9db1c4;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 30px 8px 12px;
+}
+
+.history {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.history-item {
+    padding: 11px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #d6e2ec;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.history-item:hover { background: #244765; }
+
+.sidebar-bottom {
+    border-top: 1px solid #31506a;
+    padding-top: 17px;
+    font-size: 12px;
+    color: #b8c9d8;
+    line-height: 1.7;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    height: 66px;
+    background: white;
+    border-bottom: 1px solid #e7ebef;
+    display: flex;
+    align-items: center;
+    padding: 0 25px;
+    justify-content: space-between;
+}
+
+.topbar h3 { font-size: 16px; }
+
+.menu-button {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.status {
+    color: #16845c;
+    font-size: 12px;
+    background: #e8f8f0;
+    padding: 7px 12px;
+    border-radius: 20px;
+}
+
+/* CHAT */
+.chat-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 35px 20px;
+}
+
+.chat-content {
+    max-width: 850px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.welcome {
+    margin: auto;
+    text-align: center;
+    max-width: 600px;
+    padding: 55px 15px;
+}
+
+.welcome-logo {
+    font-size: 52px;
+    margin-bottom: 18px;
+}
+
+.welcome h1 {
+    font-size: 29px;
+    color: #123c69;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #718096;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 27px;
+}
+
+.suggestion {
+    background: white;
+    border: 1px solid #dce4ec;
+    padding: 11px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: #34465a;
+    font-size: 12px;
+}
+
+.suggestion:hover {
+    border-color: #477ca8;
+    background: #f0f7fc;
+}
+
+/* MESSAGES */
+.message-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.message-row.user-row { justify-content: flex-end; }
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #dcebf8;
+    color: #123c69;
+    font-size: 17px;
+}
+
+.user-row .avatar {
+    order: 2;
+    background: #123c69;
+    color: white;
+}
+
+.message {
+    max-width: 82%;
+    padding: 15px 18px;
+    border-radius: 13px;
+    line-height: 1.7;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.bot-message {
+    background: white;
+    border: 1px solid #e6ebf0;
+    color: #344256;
+}
+
+.user-message {
+    background: #123c69;
+    color: white;
+}
+
+.bot-message h1, .bot-message h2, .bot-message h3 {
+    color: #123c69;
+    margin: 18px 0 9px;
+    font-size: 17px;
+}
+
+.bot-message h1:first-child,
+.bot-message h2:first-child,
+.bot-message h3:first-child { margin-top: 0; }
+
+.bot-message p { margin: 9px 0; }
+
+.bot-message ul, .bot-message ol {
+    padding-left: 23px;
+    margin: 9px 0;
+}
+
+.bot-message li { margin: 5px 0; }
+
+.bot-message strong { color: #183f66; }
+
+.bot-message table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 12px;
+}
+
+.bot-message th, .bot-message td {
+    border: 1px solid #dce4ec;
+    padding: 9px;
+    text-align: left;
+}
+
+.bot-message th { background: #edf4fa; }
+
+.bot-message blockquote {
+    border-left: 3px solid #477ca8;
+    padding-left: 12px;
+    margin: 12px 0;
+    color: #64748b;
+}
+
+.typing {
+    color: #64748b;
+    font-size: 13px;
+    padding: 12px;
+}
+
+/* INPUT */
+.composer-area {
+    padding: 15px 20px 10px;
+    background: #f7f8fa;
+}
+
+.composer {
+    max-width: 850px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px 9px 17px;
+    background: white;
+    border: 1px solid #dce3eb;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,.04);
+}
+
+.composer input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    padding: 10px 0;
+    background: transparent;
+}
+
+.send-button {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 11px;
+    background: #123c69;
+    color: white;
+    cursor: pointer;
+    font-size: 19px;
+}
+
+.send-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.disclaimer {
+    text-align: center;
+    color: #8491a0;
+    font-size: 10px;
+    padding: 9px 12px 12px;
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        position: fixed;
+        z-index: 5;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open { transform: translateX(0); }
+
+    .menu-button { display: block; }
+
+    .topbar { padding: 0 15px; }
+
+    .chat-area { padding: 20px 12px; }
+
+    .message { max-width: 90%; }
+
+    .welcome h1 { font-size: 23px; }
+
+    .composer-area { padding: 10px; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <div class="logo">⚕</div>
+        <div>
+            <h2>Pharma AI</h2>
+            <p>Knowledge Assistant</p>
+        </div>
+    </div>
+
+    <button class="new-chat" onclick="newChat()">＋ &nbsp; New Chat</button>
+
+    <div class="section-label">Recent conversations</div>
+    <div class="history" id="history"></div>
+
+    <div class="sidebar-bottom">
+        <strong>Pharma AI Assistant</strong><br>
+        Educational pharmaceutical information.<br>
+        Not a substitute for professional care.
+    </div>
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <div style="display:flex;align-items:center;gap:13px">
+            <button class="menu-button" onclick="toggleSidebar()">☰</button>
+            <h3>AI Medical Assistant</h3>
+        </div>
+        <div class="status">● Assistant ready</div>
+    </div>
+
+    <section class="chat-area" id="chatArea">
+        <div class="chat-content" id="chatContent">
+
+            <div class="welcome" id="welcome">
+                <div class="welcome-logo">⚕</div>
+                <h1>How can I help you today?</h1>
+                <p>
+                    Welcome to Pharma AI. Explore educational information
+                    about medical conditions, complications, medicine classes
+                    and medicine safety.
+                </p>
+
+                <div class="suggestions">
+                    <button class="suggestion" onclick="askSuggestion('Explain hypertension and its complications')">
+                        Hypertension
+                    </button>
+                    <button class="suggestion" onclick="askSuggestion('Explain diabetes and its complications')">
+                        Diabetes
+                    </button>
+                    <button class="suggestion" onclick="askSuggestion('Explain medicine safety and drug interactions')">
+                        Medicine safety
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="composer-area">
+        <div class="composer">
+            <input
+                id="messageInput"
+                type="text"
+                placeholder="Ask Pharma AI anything..."
+                onkeydown="handleEnter(event)"
+            >
+            <button class="send-button" id="sendButton" onclick="sendMessage()">➤</button>
+        </div>
+    </div>
+
+    <div class="disclaimer">
+        Educational information only. Not medical advice, diagnosis or treatment.
+        For emergencies, contact local emergency services.
+    </div>
+
+</main>
+</div>
+
+<script>
+const API_URL = "http://127.0.0.1:8000/chat";
+
+const chatContent = document.getElementById("chatContent");
+const chatArea = document.getElementById("chatArea");
+const input = document.getElementById("messageInput");
+const sendButton = document.getElementById("sendButton");
+
+let conversations = [];
+let activeConversation = null;
+
+function createConversation() {
+    const conversation = {
+        id: Date.now(),
+        title: "New conversation",
+        messages: []
+    };
+
+    conversations.unshift(conversation);
+    activeConversation = conversation;
+    renderWelcome();
+    renderHistory();
+}
+
+function renderWelcome() {
+    chatContent.innerHTML = `
+        <div class="welcome" id="welcome">
+            <div class="welcome-logo">⚕</div>
+            <h1>How can I help you today?</h1>
+            <p>Explore educational information about medical conditions,
+            complications, medicine classes and medicine safety.</p>
+            <div class="suggestions">
+                <button class="suggestion" onclick="askSuggestion('Explain hypertension and its complications')">Hypertension</button>
+                <button class="suggestion" onclick="askSuggestion('Explain diabetes and its complications')">Diabetes</button>
+                <button class="suggestion" onclick="askSuggestion('Explain medicine safety and drug interactions')">Medicine safety</button>
+            </div>
+        </div>
+    `;
+}
+
+function renderHistory() {
+    const history = document.getElementById("history");
+    history.innerHTML = "";
+
+    conversations.forEach(conversation => {
+        const item = document.createElement("div");
+        item.className = "history-item";
+        item.textContent = "▢  " + conversation.title;
+        item.onclick = () => openConversation(conversation.id);
+        history.appendChild(item);
+    });
+}
+
+function openConversation(id) {
+    activeConversation = conversations.find(c => c.id === id);
+    chatContent.innerHTML = "";
+
+    if (!activeConversation.messages.length) {
+        renderWelcome();
+    } else {
+        activeConversation.messages.forEach(message => {
+            addMessage(message.text, message.type, false);
+        });
+    }
+
+    chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+function addMessage(text, type, save = true) {
+    const welcome = document.getElementById("welcome");
+    if (welcome) welcome.remove();
+
+    const row = document.createElement("div");
+    row.className = "message-row " + (type === "user" ? "user-row" : "");
+
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = type === "user" ? "U" : "⚕";
+
+    const bubble = document.createElement("div");
+    bubble.className = "message " +
+        (type === "user" ? "user-message" : "bot-message");
+
+    if (type === "bot") {
+        renderMarkdown(bubble, text);
+    } else {
+        bubble.textContent = text;
+    }
+
+    row.appendChild(avatar);
+    row.appendChild(bubble);
+    chatContent.appendChild(row);
+
+    if (save && activeConversation) {
+        activeConversation.messages.push({text, type});
+
+        if (type === "user" && activeConversation.messages.length === 1) {
+            activeConversation.title =
+                text.length > 27 ? text.substring(0, 27) + "..." : text;
+            renderHistory();
+        }
+    }
+
+    chatArea.scrollTop = chatArea.scrollHeight;
+    return row;
+}
+
+/* Minimal Markdown rendering using text nodes and safe inline formatting. */
+function renderMarkdown(container, source) {
+    const lines = source.split("\n");
+    let list = null;
+    let tableRows = [];
+    let paragraph = [];
+
+    function inline(parent, value) {
+        const regex = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
+        let last = 0;
+        let match;
+
+        while ((match = regex.exec(value)) !== null) {
+            parent.appendChild(document.createTextNode(value.slice(last, match.index)));
+            const node = document.createElement(
+                match[0].startsWith("**") ? "strong" :
+                match[0].startsWith("`") ? "code" : "em"
+            );
+            node.textContent = match[0].slice(
+                match[0].startsWith("**") ? 2 : 1,
+                match[0].startsWith("**") ? -2 : -1
+            );
+            parent.appendChild(node);
+            last = regex.lastIndex;
+        }
+
+        parent.appendChild(document.createTextNode(value.slice(last)));
+    }
+
+    function flushParagraph() {
+        if (!paragraph.length) return;
+        const p = document.createElement("p");
+        inline(p, paragraph.join(" "));
+        container.appendChild(p);
+        paragraph = [];
+    }
+
+    function flushList() {
+        if (!list) return;
+        container.appendChild(list);
+        list = null;
+    }
+
+    function flushTable() {
+        if (!tableRows.length) return;
+
+        const table = document.createElement("table");
+        tableRows.forEach((cells, index) => {
+            if (cells.every(cell => /^:?-{3,}:?$/.test(cell))) return;
+
+            const tr = document.createElement("tr");
+            cells.forEach(cell => {
+                const td = document.createElement(index === 0 ? "th" : "td");
+                inline(td, cell);
+                tr.appendChild(td);
+            });
+            table.appendChild(tr);
+        });
+
+        container.appendChild(table);
+        tableRows = [];
+    }
+
+    lines.forEach(line => {
+        const trimmed = line.trim();
+
+        if (/^\|.*\|$/.test(trimmed)) {
+            flushParagraph();
+            flushList();
+            tableRows.push(trimmed.slice(1, -1).split("|").map(c => c.trim()));
+            return;
+        }
+
+        flushTable();
+
+        if (!trimmed) {
+            flushParagraph();
+            flushList();
+            return;
+        }
+
+        const heading = trimmed.match(/^(#{1,3})\s+(.*)$/);
+        if (heading) {
+            flushParagraph();
+            flushList();
+            const h = document.createElement("h" + heading[1].length);
+            inline(h, heading[2]);
+            container.appendChild(h);
+            return;
+        }
+
+        if (/^---+$/.test(trimmed)) {
+            flushParagraph();
+            flushList();
+            container.appendChild(document.createElement("hr"));
+            return;
+        }
+
+        const item = trimmed.match(/^[-*]\s+(.*)$|^\d+\.\s+(.*)$/);
+        if (item) {
+            flushParagraph();
+            if (!list) {
+                list = document.createElement(
+                    /^\d+\./.test(trimmed) ? "ol" : "ul"
+                );
+            }
+            const li = document.createElement("li");
+            inline(li, item[1] || item[2]);
+            list.appendChild(li);
+            return;
+        }
+
+        flushList();
+        paragraph.push(trimmed);
+    });
+
+    flushParagraph();
+    flushList();
+    flushTable();
+}
+
+async function sendMessage() {
+    const message = input.value.trim();
+    if (!message || sendButton.disabled) return;
+
+    if (!activeConversation) createConversation();
+
+    addMessage(message, "user");
+    input.value = "";
+    sendButton.disabled = true;
+
+    const loading = document.createElement("div");
+    loading.className = "typing";
+    loading.textContent = "Pharma AI is thinking...";
+    chatContent.appendChild(loading);
+
+    chatArea.scrollTop = chatArea.scrollHeight;
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({message})
+        });
+
+        if (!response.ok) {
+            throw new Error("Server returned " + response.status);
+        }
+
+        const data = await response.json();
+        loading.remove();
+
+        addMessage(
+            data.response || "No response received from Pharma AI.",
+            "bot"
+        );
+
+    } catch (error) {
+        loading.remove();
+        addMessage(
+            "Unable to connect to Pharma AI. Please check that your backend server is running.",
+            "bot"
+        );
+        console.error(error);
+
+    } finally {
+        sendButton.disabled = false;
+        input.focus();
+    }
+}
+
+function askSuggestion(message) {
+    input.value = message;
+    sendMessage();
+}
+
+function handleEnter(event) {
+    if (event.key === "Enter") sendMessage();
+}
+
+function newChat() {
+    createConversation();
+    input.focus();
+}
+
+function toggleSidebar() {
+    document.getElementById("sidebar").classList.toggle("open");
+}
+
+createConversation();
+</script>
+</body>
+</html>

@@ -8,16 +8,16 @@ from agent.nodes import (
     condition_analysis_node,
     pharmaceutical_information_node,
     safety_analysis_node,
+    database_retrieval_node,
     generate_response_node
 )
 
 
 def create_pharma_workflow():
 
-    # Create the StateGraph
     workflow = StateGraph(PharmaAgentState)
 
-    # Register all five nodes
+    # Register all six nodes
     workflow.add_node(
         "query_analysis",
         query_analysis_node
@@ -39,15 +39,17 @@ def create_pharma_workflow():
     )
 
     workflow.add_node(
+        "database_retrieval",
+        database_retrieval_node
+    )
+
+    workflow.add_node(
         "generate_response",
         generate_response_node
     )
 
-    # Define the execution order
-    workflow.add_edge(
-        START,
-        "query_analysis"
-    )
+    # Define execution order
+    workflow.add_edge(START, "query_analysis")
 
     workflow.add_edge(
         "query_analysis",
@@ -66,6 +68,11 @@ def create_pharma_workflow():
 
     workflow.add_edge(
         "safety_analysis",
+        "database_retrieval"
+    )
+
+    workflow.add_edge(
+        "database_retrieval",
         "generate_response"
     )
 
@@ -74,11 +81,7 @@ def create_pharma_workflow():
         END
     )
 
-    # Compile the workflow
-    app = workflow.compile()
-
-    return app
+    return workflow.compile()
 
 
-# Create compiled application
 pharma_app = create_pharma_workflow()

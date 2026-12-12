@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pharma AI Assistant</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f6fb;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 950px;
+            height: 90vh;
+            min-height: 550px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 35px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        header {
+            background: #123c69;
+            color: white;
+            padding: 22px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 22px;
+        }
+
+        header p {
+            font-size: 13px;
+            margin-top: 5px;
+            color: #d7e6f7;
+        }
+
+        .status {
+            font-size: 12px;
+            color: #b8f5ce;
+        }
+
+        .toolbar {
+            padding: 12px 22px;
+            border-bottom: 1px solid #e8edf3;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .new-chat {
+            background: #edf3fa;
+            color: #123c69;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #chat {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .welcome {
+            text-align: center;
+            margin: auto;
+            max-width: 520px;
+            color: #334155;
+        }
+
+        .welcome .symbol {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .welcome h2 {
+            color: #123c69;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 14px 17px;
+            border-radius: 13px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .user {
+            align-self: flex-end;
+            background: #123c69;
+            color: white;
+            border-bottom-right-radius: 3px;
+        }
+
+        .bot {
+            align-self: flex-start;
+            background: #f0f4f9;
+            color: #263548;
+            border-bottom-left-radius: 3px;
+        }
+
+        .bot strong {
+            color: #123c69;
+        }
+
+        .typing {
+            color: #64748b;
+            font-size: 13px;
+            padding: 5px;
+        }
+
+        .input-area {
+            padding: 18px 22px;
+            border-top: 1px solid #e8edf3;
+            display: flex;
+            gap: 10px;
+        }
+
+        #messageInput {
+            flex: 1;
+            padding: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        #messageInput:focus {
+            border-color: #123c69;
+        }
+
+        #sendButton {
+            background: #123c69;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 0 25px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        #sendButton:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px 15px;
+            font-size: 11px;
+            color: #64748b;
+            background: #fafbfd;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 0;
+            }
+
+            .app {
+                height: 100vh;
+                border-radius: 0;
+            }
+
+            header {
+                padding: 18px;
+            }
+
+            .message {
+                max-width: 92%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <header>
+        <div>
+            <h1>⚕ Pharma AI Assistant</h1>
+            <p>Pharmaceutical Knowledge & Educational Assistant</p>
+        </div>
+        <div class="status">● AI Assistant</div>
+    </header>
+
+    <div class="toolbar">
+        <button class="new-chat" onclick="newChat()">＋ New Chat</button>
+    </div>
+
+    <main id="chat">
+        <div class="welcome" id="welcome">
+            <div class="symbol">⚕</div>
+            <h2>Welcome to Pharma AI</h2>
+            <p>
+                Ask educational questions about medical conditions,
+                complications, medicine classes and medicine safety.
+            </p>
+        </div>
+    </main>
+
+    <div class="input-area">
+        <input
+            type="text"
+            id="messageInput"
+            placeholder="Ask your pharmaceutical question..."
+            onkeydown="handleEnter(event)"
+        >
+        <button id="sendButton" onclick="sendMessage()">Send</button>
+    </div>
+
+    <footer>
+        Educational information only. Not a substitute for professional
+        medical advice, diagnosis or treatment.
+    </footer>
+
+</div>
+
+<script>
+    const chat = document.getElementById("chat");
+    const input = document.getElementById("messageInput");
+    const sendButton = document.getElementById("sendButton");
+
+    function addMessage(message, type) {
+        const welcome = document.getElementById("welcome");
+
+        if (welcome) {
+            welcome.remove();
+        }
+
+        const div = document.createElement("div");
+        div.className = "message " + type;
+
+        // Render all API text as plain text for safety.
+        div.textContent = message;
+
+        chat.appendChild(div);
+        chat.scrollTop = chat.scrollHeight;
+
+        return div;
+    }
+
+    async function sendMessage() {
+        const message = input.value.trim();
+
+        if (!message || sendButton.disabled) return;
+
+        addMessage(message, "user");
+        input.value = "";
+
+        sendButton.disabled = true;
+
+        const loading = addMessage("Pharma AI is preparing your response...", "typing");
+
+        try {
+            const response = await fetch("http://127.0.0.1:8000/chat", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: message
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error("API request failed: " + response.status);
+            }
+
+            const data = await response.json();
+
+            loading.remove();
+
+            addMessage(
+                data.response || "No response received from the AI.",
+                "bot"
+            );
+
+        } catch (error) {
+            loading.remove();
+
+            addMessage(
+                "Unable to connect to Pharma AI. Please check whether the backend server is running.",
+                "bot"
+            );
+
+            console.error(error);
+
+        } finally {
+            sendButton.disabled = false;
+            input.focus();
+        }
+    }
+
+    function handleEnter(event) {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    }
+
+    function newChat() {
+        chat.innerHTML = `
+            <div class="welcome" id="welcome">
+                <div class="symbol">⚕</div>
+                <h2>Welcome to Pharma AI</h2>
+                <p>
+                    Ask educational questions about medical conditions,
+                    complications, medicine classes and medicine safety.
+                </p>
+            </div>
+        `;
+    }
+</script>
+
+</body>
+</html>
